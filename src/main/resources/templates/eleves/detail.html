@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="fragments/layout :: layout('Détails élève', ~{::section})">
+
+<section>
+
+    <h3 th:text="'Élève : ' + ${eleve.nomEleve} + ' ' + ${eleve.prenomEleve}"></h3>
+
+    <hr>
+
+    <h5>Filière</h5>
+    <p th:text="${eleve.filiere?.nomFiliere} ?: 'Non affecté'"></p>
+
+    <h5>Cours suivis</h5>
+    <ul>
+        <li th:each="c : ${eleve.coursSuivis}"
+            th:text="${c.intituleCours}">
+        </li>
+        <li th:if="${#lists.isEmpty(eleve.coursSuivis)}">
+            Aucun cours inscrit
+        </li>
+    </ul>
+
+    <h5>Dossier Administratif</h5>
+    <p>
+        Numéro :
+        <strong th:text="${eleve.dossierAdministratif?.numeroInscription}">-</strong><br>
+        Créé le :
+        <span th:text="${eleve.dossierAdministratif?.dateCreation}">-</span>
+    </p>
+
+    <a class="btn btn-secondary" th:href="@{/eleves}">
+        ⬅ Retour
+    </a>
+
+</section>
+
+</html>

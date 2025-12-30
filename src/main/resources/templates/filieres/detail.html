@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="fragments/layout :: layout('Détails filière', ~{::section})">
+
+<section>
+
+    <h3 th:text="'Filière : ' + ${filiere.nomFiliere}"></h3>
+    <p>
+        Code :
+        <strong th:text="${filiere.codeFiliere}"></strong>
+    </p>
+
+    <hr>
+
+    <!-- Étudiants -->
+    <h5>Élèves inscrits</h5>
+
+    <table class="table table-sm table-striped" th:if="${!#lists.isEmpty(filiere.eleves)}">
+        <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Détails</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="e : ${filiere.eleves}">
+            <td th:text="${e.nomEleve}">Nom</td>
+            <td th:text="${e.prenomEleve}">Prénom</td>
+            <td>
+                <a class="btn btn-outline-primary btn-sm"
+                   th:href="@{|/eleves/${e.id}|}">
+                    Voir
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(filiere.eleves)}" class="text-muted">
+        Aucun élève inscrit.
+    </p>
+
+    <hr>
+
+    <!-- Cours -->
+    <h5>Cours proposés</h5>
+
+    <ul class="list-group" th:if="${!#lists.isEmpty(filiere.cours)}">
+        <li class="list-group-item"
+            th:each="c : ${filiere.cours}"
+            th:text="${c.intituleCours}">
+        </li>
+    </ul>
+
+    <p th:if="${#lists.isEmpty(filiere.cours)}" class="text-muted">
+        Aucun cours affecté à cette filière.
+    </p>
+
+    <hr>
+
+    <a class="btn btn-secondary" th:href="@{/filieres}">
+        ⬅ Retour
+    </a>
+
+</section>
+
+</html>

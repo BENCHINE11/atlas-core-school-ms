@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:replace="fragments/layout :: layout('Accueil', ~{::section})">
+
+    <section class="text-center">
+        <h1>Bienvenue 🎓</h1>
+        <p class="lead">Application de gestion scolaire</p>
+
+        <a class="btn btn-primary" th:href="@{/eleves}">Gérer les élèves</a>
+        <a class="btn btn-outline-primary" th:href="@{/filieres}">Voir les filières</a>
+        <a class="btn btn-outline-secondary" th:href="@{/cours}">Voir les cours</a>
+    </section>
+
+</div>
+
+</body>
+</html>

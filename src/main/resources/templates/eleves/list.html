@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:replace="fragments/layout :: layout('Liste des élèves', ~{::section})">
+
+    <section>
+
+        <div class="d-flex justify-content-between mb-3">
+            <h3>Liste des élèves</h3>
+            <a class="btn btn-primary" th:href="@{/eleves/new}">
+                + Ajouter élève
+            </a>
+        </div>
+
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Filière</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="e : ${eleves}">
+                <td th:text="${e.id}"></td>
+                <td th:text="${e.nomEleve}"></td>
+                <td th:text="${e.prenomEleve}"></td>
+                <td th:text="${e.filiere?.codeFiliere} ?: 'Non affecté'">-</td>
+
+                <td>
+                    <a class="btn btn-sm btn-info"
+                       th:href="@{|/eleves/${e.id}|}">
+                        Détails
+                    </a>
+
+                    <a class="btn btn-sm btn-warning"
+                       th:href="@{|/eleves/edit/${e.id}|}">
+                        Modifier
+                    </a>
+
+                    <a class="btn btn-sm btn-danger"
+                       th:href="@{|/eleves/delete/${e.id}|}"
+                       onclick="return confirm('Supprimer ?');">
+                        Supprimer
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+</div>
+
+</body>
+</html>

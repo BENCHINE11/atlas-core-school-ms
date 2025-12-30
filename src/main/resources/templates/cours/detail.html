@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="fragments/layout :: layout('Détails du cours', ~{::section})">
+
+<section>
+
+    <h3 th:text="'Cours : ' + ${cours.intituleCours}"></h3>
+
+    <p>
+        Code :
+        <strong th:text="${cours.codeCours}"></strong>
+    </p>
+
+    <p>
+        Filière :
+        <span th:text="${cours.filiere?.nomFiliere}">-</span>
+    </p>
+
+    <hr>
+
+    <!-- Élèves inscrits à ce cours -->
+    <h5>Élèves inscrits</h5>
+
+    <table class="table table-striped table-sm"
+           th:if="${!#lists.isEmpty(cours.eleves)}">
+
+        <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Détails</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="e : ${cours.eleves}">
+            <td th:text="${e.nomEleve}"></td>
+            <td th:text="${e.prenomEleve}"></td>
+
+            <td>
+                <a class="btn btn-outline-primary btn-sm"
+                   th:href="@{|/eleves/${e.id}|}">
+                    Voir
+                </a>
+            </td>
+        </tr>
+        </tbody>
+
+    </table>
+
+    <p th:if="${#lists.isEmpty(cours.eleves)}" class="text-muted">
+        Aucun élève inscrit à ce cours.
+    </p>
+
+    <hr>
+
+    <a class="btn btn-secondary" th:href="@{/cours}">
+        ⬅ Retour
+    </a>
+
+</section>
+
+</html>

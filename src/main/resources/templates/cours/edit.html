@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="fragments/layout :: layout('Éditer un cours', ~{::section})">
+
+<section>
+
+    <h3 th:text="${cours.id} == null ? 'Ajouter un cours' : 'Modifier le cours'"></h3>
+
+    <form th:action="@{/cours/save}" th:object="${cours}" method="post" class="mt-3">
+
+        <!-- ID caché (pour l'édition) -->
+        <input type="hidden" th:field="*{id}"/>
+
+        <!-- Code du cours -->
+        <div class="mb-3">
+            <label for="codeCours" class="form-label">Code du cours</label>
+            <input type="text"
+                   id="codeCours"
+                   class="form-control"
+                   th:field="*{codeCours}"
+                   placeholder="ex : MATH101"
+                   required>
+        </div>
+
+        <!-- Intitulé du cours -->
+        <div class="mb-3">
+            <label for="intituleCours" class="form-label">Intitulé</label>
+            <input type="text"
+                   id="intituleCours"
+                   class="form-control"
+                   th:field="*{intituleCours}"
+                   placeholder="ex : Analyse 1"
+                   required>
+        </div>
+
+        <!-- Filière -->
+        <div class="mb-3">
+            <label for="filiere" class="form-label">Filière</label>
+            <select id="filiere"
+                    class="form-select"
+                    th:field="*{filiere}"
+                    required>
+                <option th:value="${null}">-- Choisir une filière --</option>
+                <option th:each="f : ${filieres}"
+                        th:value="${f.id}"
+                        th:text="${f.nomFiliere}">
+                </option>
+            </select>
+        </div>
+
+        <!-- Boutons -->
+        <div class="mt-3">
+            <button type="submit" class="btn btn-primary">
+                Sauvegarder
+            </button>
+            <a class="btn btn-secondary" th:href="@{/cours}">
+                Annuler
+            </a>
+        </div>
+
+    </form>
+
+</section>
+
+</html>

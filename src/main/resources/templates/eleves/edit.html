@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Éditer un élève', ~{::section})}">
+
+<section>
+
+    <h3 th:text="${eleve.id} == null ? 'Ajouter un élève' : 'Modifier l\'élève'"></h3>
+
+    <form th:action="@{/eleves/save}" th:object="${eleve}" method="post" class="mt-3">
+
+        <!-- ID caché -->
+        <input type="hidden" th:field="*{id}"/>
+
+        <!-- Nom -->
+        <div class="mb-3">
+            <label for="nomEleve" class="form-label">Nom</label>
+            <input type="text"
+                   id="nomEleve"
+                   class="form-control"
+                   th:field="*{nomEleve}"
+                   placeholder="ex : Dupont"
+                   required>
+        </div>
+
+        <!-- Prénom -->
+        <div class="mb-3">
+            <label for="prenomEleve" class="form-label">Prénom</label>
+            <input type="text"
+                   id="prenomEleve"
+                   class="form-control"
+                   th:field="*{prenomEleve}"
+                   placeholder="ex : Jean"
+                   required>
+        </div>
+
+        <!-- Filière -->
+        <div class="mb-3">
+            <label for="filiere" class="form-label">Filière</label>
+            <select id="filiere"
+                    class="form-select"
+                    th:field="*{filiere}"
+                    required>
+                <option th:value="${null}">-- Choisir une filière --</option>
+                <option th:each="f : ${filieres}"
+                        th:value="${f.id}"
+                        th:text="${f.nomFiliere}">
+                </option>
+            </select>
+        </div>
+
+        <!-- Cours suivis (multi-select) -->
+        <div class="mb-3">
+            <label for="coursSuivis" class="form-label">Cours suivis</label>
+            <select id="coursSuivis"
+                    class="form-select"
+                    multiple
+                    th:field="*{coursSuivis}">
+                <option th:each="c : ${cours}"
+                        th:value="${c.id}"
+                        th:text="${c.intituleCours}">
+                </option>
+            </select>
+            <div class="form-text">
+                Maintenir Ctrl (ou Cmd sur Mac) pour sélectionner plusieurs cours.
+            </div>
+        </div>
+
+        <!-- Boutons -->
+        <div class="mt-3">
+            <button type="submit" class="btn btn-primary">
+                Sauvegarder
+            </button>
+            <a class="btn btn-secondary" th:href="@{/eleves}">
+                Annuler
+            </a>
+        </div>
+
+    </form>
+
+</section>
+
+</html>

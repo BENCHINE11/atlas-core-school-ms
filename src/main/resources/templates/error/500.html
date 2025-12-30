@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Erreur', ~{::section})}">
+
+<section class="text-center">
+
+    <h1 class="text-danger">❌ Une erreur est survenue</h1>
+
+    <p class="mt-3">
+        Des élèves sont inscris dans la filière que tu essaies de supprimer.
+    </p>
+
+    <p class="text-muted">
+        Code :
+        <span th:text="${status}">500</span> —
+        <span th:text="${error}">Erreur</span>
+    </p>
+
+    <a class="btn btn-primary mt-3" th:href="@{/}">
+        Retour à l’accueil
+    </a>
+
+</section>
+
+</html>

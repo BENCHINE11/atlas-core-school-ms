@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Éditer une filière', ~{::section})}">
+
+<section>
+
+    <h3 th:text="${filiere.id} == null ? 'Ajouter une filière' : 'Modifier la filière'"></h3>
+
+    <form th:action="@{/filieres/save}" th:object="${filiere}" method="post" class="mt-3">
+
+        <!-- ID caché -->
+        <input type="hidden" th:field="*{id}"/>
+
+        <!-- Code de la filière -->
+        <div class="mb-3">
+            <label for="codeFiliere" class="form-label">Code de la filière</label>
+            <input type="text"
+                   id="codeFiliere"
+                   class="form-control"
+                   th:field="*{codeFiliere}"
+                   placeholder="ex : AP, GSTR, GINF"
+                   required>
+        </div>
+
+        <!-- Nom de la filière -->
+        <div class="mb-3">
+            <label for="nomFiliere" class="form-label">Nom de la filière</label>
+            <input type="text"
+                   id="nomFiliere"
+                   class="form-control"
+                   th:field="*{nomFiliere}"
+                   placeholder="ex : Année Préparatoire, Génie Informatique"
+                   required>
+        </div>
+
+        <!-- Boutons -->
+        <div class="mt-3">
+            <button type="submit" class="btn btn-primary">
+                Sauvegarder
+            </button>
+            <a class="btn btn-secondary" th:href="@{/filieres}">
+                Annuler
+            </a>
+        </div>
+
+    </form>
+
+</section>
+
+</html>

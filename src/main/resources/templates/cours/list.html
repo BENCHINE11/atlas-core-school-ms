@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:replace="fragments/layout :: layout('Liste des cours', ~{::section})">
+
+    <section>
+        <div class="d-flex justify-content-between mb-3">
+            <h3>Cours</h3>
+            <a class="btn btn-primary" th:href="@{/cours/new}">
+                + Ajouter cours
+            </a>
+        </div>
+
+        <table class="table table-hover">
+            <thead>
+            <tr>
+                <th>Code</th>
+                <th>Intitulé</th>
+                <th>Filière</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="c : ${cours}">
+                <td th:text="${c.codeCours}">CODE</td>
+                <td th:text="${c.intituleCours}">INTITULE</td>
+                <td th:text="${c.filiere?.codeFiliere} ?: 'Non affecté'">FILIERE</td>
+                <td>
+                    <a class="btn btn-sm btn-info"
+                       th:href="@{|/cours/${c.id}|}">
+                        Détails
+                    </a>
+
+                    <a class="btn btn-sm btn-warning"
+                       th:href="@{|/cours/edit/${c.id}|}">
+                        Modifier
+                    </a>
+
+                    <a class="btn btn-sm btn-danger"
+                       th:href="@{|/cours/delete/${c.id}|}"
+                       onclick="return confirm('Supprimer ?');">
+                        Supprimer
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+</div>
+
+</body>
+</html>
