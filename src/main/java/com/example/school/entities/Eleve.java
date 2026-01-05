@@ -2,8 +2,8 @@ package com.example.school.entities;
 
 import jakarta.persistence.*;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity(name = "eleve")
 public class Eleve {
@@ -13,17 +13,18 @@ public class Eleve {
     private String nomEleve;
     private String prenomEleve;
 
-    @ManyToOne
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "filiere_id", nullable = false)
     private Filiere filiere;
 
     @ManyToMany
-    private Set<Cours> coursSuivis = new HashSet<>();
+    private List<Cours> coursSuivis = new ArrayList<>();
 
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "dossier_id", unique = true)
     private DossierAdministratif dossierAdministratif;
 
-    public Eleve(Long id, String nomEleve, String prenomEleve, Filiere filiere, Set<Cours> coursSuivis, DossierAdministratif dossierAdministratif) {
+    public Eleve(Long id, String nomEleve, String prenomEleve, Filiere filiere, List<Cours> coursSuivis, DossierAdministratif dossierAdministratif) {
         this.id = id;
         this.nomEleve = nomEleve;
         this.prenomEleve = prenomEleve;
@@ -67,11 +68,11 @@ public class Eleve {
         this.filiere = filiere;
     }
 
-    public Set<Cours> getCoursSuivis() {
+    public List<Cours> getCoursSuivis() {
         return coursSuivis;
     }
 
-    public void setCoursSuivis(Set<Cours> coursSuivis) {
+    public void setCoursSuivis(List<Cours> coursSuivis) {
         this.coursSuivis = coursSuivis;
     }
 
