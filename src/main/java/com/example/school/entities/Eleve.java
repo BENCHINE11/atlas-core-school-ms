@@ -14,7 +14,6 @@ public class Eleve {
     private String prenomEleve;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "filiere_id", nullable = false)
     private Filiere filiere;
 
     @ManyToMany

@@ -1,6 +1,7 @@
 package com.example.school.repositories;
 
 import com.example.school.entities.Eleve;
+import com.example.school.entities.Filiere;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
@@ -15,12 +16,21 @@ class EleveRepositoryTest {
     @Autowired
     private EleveRepository eleveRepository;
 
+    @Autowired
+    private FiliereRepository filiereRepository;
+
     @Test
     void shouldSaveEleve() {
         // GIVEN
+        Filiere filiere = new Filiere();
+        filiere.setCodeFiliere("GINF");
+        filiere.setNomFiliere("Génie Informatique");
+        filiereRepository.save(filiere);
+
         Eleve eleve = new Eleve();
         eleve.setNomEleve("Dupont");
         eleve.setPrenomEleve("Jean");
+        eleve.setFiliere(filiere);
 
         // WHEN
         Eleve saved = eleveRepository.save(eleve);
@@ -34,9 +44,15 @@ class EleveRepositoryTest {
     @Test
     void shouldFindById() {
         // GIVEN
+        Filiere filiere = new Filiere();
+        filiere.setCodeFiliere("GINF");
+        filiere.setNomFiliere("Génie Informatique");
+        filiereRepository.save(filiere);
+
         Eleve eleve = new Eleve();
         eleve.setNomEleve("Martin");
         eleve.setPrenomEleve("Claire");
+        eleve.setFiliere(filiere);
         Eleve saved = eleveRepository.save(eleve);
 
         // WHEN
@@ -53,13 +69,20 @@ class EleveRepositoryTest {
     @Test
     void shouldFindAllEleves() {
         // GIVEN
+        Filiere filiere = new Filiere();
+        filiere.setCodeFiliere("GINF");
+        filiere.setNomFiliere("Génie Informatique");
+        filiereRepository.save(filiere);
+
         Eleve e1 = new Eleve();
         e1.setNomEleve("Nom1");
         e1.setPrenomEleve("Prenom1");
+        e1.setFiliere(filiere);
 
         Eleve e2 = new Eleve();
         e2.setNomEleve("Nom2");
         e2.setPrenomEleve("Prenom2");
+        e2.setFiliere(filiere);
 
         eleveRepository.save(e1);
         eleveRepository.save(e2);
@@ -77,9 +100,15 @@ class EleveRepositoryTest {
     @Test
     void shouldUpdateEleve() {
         // GIVEN
+        Filiere filiere = new Filiere();
+        filiere.setCodeFiliere("GINF");
+        filiere.setNomFiliere("Génie Informatique");
+        filiereRepository.save(filiere);
+
         Eleve eleve = new Eleve();
         eleve.setNomEleve("Initial");
         eleve.setPrenomEleve("Prenom");
+        eleve.setFiliere(filiere);
         Eleve saved = eleveRepository.save(eleve);
 
         // WHEN
@@ -95,9 +124,15 @@ class EleveRepositoryTest {
     @Test
     void shouldDeleteEleveById() {
         // GIVEN
+        Filiere filiere = new Filiere();
+        filiere.setCodeFiliere("GINF");
+        filiere.setNomFiliere("Génie Informatique");
+        filiereRepository.save(filiere);
+
         Eleve eleve = new Eleve();
         eleve.setNomEleve("A Supprimer");
         eleve.setPrenomEleve("Test");
+        eleve.setFiliere(filiere);
         Eleve saved = eleveRepository.save(eleve);
         Long id = saved.getId();
 
@@ -112,9 +147,15 @@ class EleveRepositoryTest {
     @Test
     void shouldDeleteEleve() {
         // GIVEN
+        Filiere filiere = new Filiere();
+        filiere.setCodeFiliere("GINF");
+        filiere.setNomFiliere("Génie Informatique");
+        filiereRepository.save(filiere);
+
         Eleve eleve = new Eleve();
         eleve.setNomEleve("ToDelete");
         eleve.setPrenomEleve("User");
+        eleve.setFiliere(filiere);
         Eleve saved = eleveRepository.save(eleve);
 
         // WHEN

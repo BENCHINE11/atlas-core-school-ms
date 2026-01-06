@@ -10,7 +10,7 @@ import java.util.List;
 
 @Service
 public class EleveServiceImpl implements EleveService {
-    EleveRepository eleveRepository;
+    private EleveRepository eleveRepository;
 
     public EleveServiceImpl(EleveRepository eleveRepository) {
         this.eleveRepository = eleveRepository;

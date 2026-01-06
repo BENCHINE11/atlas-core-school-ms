@@ -2,13 +2,14 @@ package com.example.school.services;
 
 import com.example.school.entities.Cours;
 import com.example.school.repositories.CoursRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class CoursServiceImpl implements CoursService {
-    CoursRepository coursRepository;
+    private CoursRepository coursRepository;
 
     public CoursServiceImpl(CoursRepository coursRepository) {
         this.coursRepository = coursRepository;

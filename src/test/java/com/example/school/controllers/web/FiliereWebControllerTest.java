@@ -181,8 +181,13 @@ class FiliereWebControllerTest {
 
     @Test
     void shouldFailDeleteWhenElevesNotEmpty() throws Exception {
-        Filiere f = new Filiere(4L, "GE", "Génie Electrique",
-                new ArrayList<>(), new ArrayList<>());
+        Filiere f = new Filiere(
+                4L,
+                "GE",
+                "Génie Electrique",
+                new ArrayList<>(),
+                new ArrayList<>()
+        );
         // eleves non vide
         f.setEleves(List.of(new Eleve())); // adapte si ton Eleve nécessite un constructeur
 

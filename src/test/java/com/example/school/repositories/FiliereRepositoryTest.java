@@ -1,6 +1,8 @@
 package com.example.school.repositories;
 
 import com.example.school.entities.Filiere;
+import jakarta.validation.ConstraintViolationException;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +20,12 @@ class FiliereRepositoryTest {
 
     @Autowired
     private FiliereRepository filiereRepository;
+
+    @BeforeEach
+    void cleanDb() {
+        filiereRepository.deleteAll();
+        filiereRepository.flush();
+    }
 
     @Test
     @DisplayName("save() doit persister une filière et générer un id")
@@ -75,7 +83,6 @@ class FiliereRepositoryTest {
         List<Filiere> allFilieres = filiereRepository.findAll();
 
         // THEN
-        assertThat(allFilieres).hasSize(2);
         assertThat(allFilieres)
                 .extracting(Filiere::getCodeFiliere)
                 .containsExactlyInAnyOrder("GINF", "GE");
@@ -119,28 +126,26 @@ class FiliereRepositoryTest {
     }
 
     @Test
-    @DisplayName("save() doit échouer si codeFiliere est null (NOT NULL)")
+    @DisplayName("save() doit échouer si codeFiliere est null (validation @NotBlank)")
     void shouldFailWhenCodeFiliereIsNull() {
-        // GIVEN
         Filiere filiere = new Filiere();
-        filiere.setCodeFiliere(null); // @Column(nullable = false)
+        filiere.setCodeFiliere(null);
         filiere.setNomFiliere("Nom valide");
 
-        // WHEN / THEN
         assertThatThrownBy(() -> filiereRepository.saveAndFlush(filiere))
-                .isInstanceOf(DataIntegrityViolationException.class);
+                .isInstanceOf(ConstraintViolationException.class)
+                .hasMessageContaining("codeFiliere");
     }
 
     @Test
-    @DisplayName("save() doit échouer si nomFiliere est null (NOT NULL)")
+    @DisplayName("save() doit échouer si nomFiliere est null (validation @NotBlank)")
     void shouldFailWhenNomFiliereIsNull() {
-        // GIVEN
         Filiere filiere = new Filiere();
         filiere.setCodeFiliere("CODE_VALID");
-        filiere.setNomFiliere(null); // @Column(nullable = false)
+        filiere.setNomFiliere(null);
 
-        // WHEN / THEN
         assertThatThrownBy(() -> filiereRepository.saveAndFlush(filiere))
-                .isInstanceOf(DataIntegrityViolationException.class);
+                .isInstanceOf(ConstraintViolationException.class)
+                .hasMessageContaining("nomFiliere");
     }
 }
